@@ -10,6 +10,14 @@
 - tres
 -->
 
+# v1.2.1
+
+- UAT Date: (no changes)
+- Prod Date: (no changes)
+
+## Changes and Migration Guide
+- Updates public README to reflect that fact that the `nextcapital-client-demo` repo is now public.
+
 # v1.2.0
 
 - UAT Date: 12/16/2020 (local client available on `npm` now)
