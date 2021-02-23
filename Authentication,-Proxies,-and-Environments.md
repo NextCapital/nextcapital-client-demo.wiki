@@ -130,7 +130,7 @@ Within the `configure` call in the local client, this config should work:
 
 An alternative to the proxy is to use `DIRECT` access.  A `hostfile` entry which points your CORS-whitelisted domain to `127.0.0.1` (localhost) is necessary in this case. You may need also SSL configured locally for development in this case.
 
-### Using a Proxy With Auth (Recommended)
+### Using a Proxy With Auth (Required)
 The proxy can handle auth by setting the `Authorization` header correctly on each intercepted request with a valid NextCapital API token. For example:
 
 ```
