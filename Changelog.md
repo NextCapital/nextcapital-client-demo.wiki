@@ -10,6 +10,14 @@
 - tres
 -->
 
+# v1.2.2
+
+- UAT Date: (no breaking changes)
+- Prod Date: (no breaking changes)
+
+## Changes and Migration Guide
+- Enables support for React 17
+
 # v1.2.1
 
 - UAT Date: (no changes)
