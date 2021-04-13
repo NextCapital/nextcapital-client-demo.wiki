@@ -10,7 +10,7 @@ These dependencies will also be passed-into the remote client, allowing it to be
 
 These dependencies are:
 
-- React/ReactDOM 16
+- React/ReactDOM 16 or 17
 - PropTypes (for React)
 - Lodash
 - moment.js
