@@ -60,13 +60,18 @@ If you encounter an issue with a CSS conflict, please let us know so that we can
 Currently, the local client's `configure` call will attach two scripts to the `body` element:
 
 - PDFJS
+- Plaid
 - the remote client
 
 We use PDFJS to render stuff like Investor Consent and the Doc Vault. PDFJS will be downloaded from a CDN at:
 
 https://cdn.jsdelivr.net/npm/pdfjs-dist@1.10.100/build/pdf.min.js
 
-This will define a `PDFJS` global variable. If your application also uses PDFJS, please let us know, and we can hopefully come to some resolution.
+We use Plaid to add synced accounts from outside institutions. Plaid will be downloaded from a CDN at:
+
+https://cdn.plaid.com/link/v2/stable/link-initialize.js
+
+This will define a `PDFJS` and `Plaid` global variable. If your application also uses PDFJS or Plaid, please let us know, and we can hopefully come to some resolution.
 
 PDFJS needs to be included as a separate script since it depends on a Web Worker to function with a high degree of performance, and web workers and webpack do not get along.
 
