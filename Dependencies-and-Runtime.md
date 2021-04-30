@@ -26,13 +26,17 @@ Minor version differences between your `package.json` and that of our package ca
 - Running `npm up` whenever bumping the nextcapital package
 - Using a [webpack alias](https://medium.com/@penx/managing-dependencies-in-a-node-package-so-that-they-are-compatible-with-npm-link-61befa5aaca7) to ensure that only a single instance of the package from the root is used
 
-React, in particular, requires a single shared instance for all code on your page in order to work properly.
+React, in particular, requires a single shared instance for all code on your page in order to work properly. In general, we recommended defining aliases on your webpack config for:
+
+- `react`
+- `react-dom`
+- `lodash`
 
 ## Browser Support
 The NextCapital Client supports the same set of browsers that our NextCapital-hosted UIs do. Usually, this means the last two versions of:
 
 - Chrome
-- Edge
+- Edge (Chromium-based)
 - Safari
 - Firefox
 
@@ -89,9 +93,9 @@ To support great accessibility and keyboard navigation, we attach a `blocks-usin
 
 ## Future Potential React Incompatibilities
 
-We currently depend on React 16. NextCapital embedded UIs will not work in a React 15-based application. React 16 has many known deprecation warnings in it. While our embedded UI code should not trigger these warnings, you should make sure your application does not either.
+We currently depend on React 16 or 17. NextCapital embedded UIs will not work in a React 15-based application. React 16+ has many known deprecation warnings in it when compared to React 15. While our embedded UI code should not trigger these warnings, you should make sure your application does not either.
 
-If your app has no deprecation warnings, we should be able to safely update to React 17 and beyond without issue. NextCapital will make effort to upgrade to latest supported versions of all of the externalized dependencies, including React. This is a best-practice we recommend for your application as well.
+NextCapital will make effort to upgrade to latest supported versions of all of the externalized dependencies, including React. This is a best-practice we recommend for your application as well.
 
 React 17, in particular, is designed to allow different versions of React to be safely used at the same time on a page: https://reactjs.org/blog/2020/08/10/react-v17-rc.html
 
@@ -103,7 +107,7 @@ The NextCapital Client is designed to not interact with browser storage (local s
 ## Tracking/Analytics (Segment/NewRelic)
 NextCapital uses [segment.io](https://segment.io) for analytics. When `trackingEnabled` is `true` on the `environment` config (as we recommend), expect occasional traffic to Segment's servers.
 
-Future versions of the NextCapital Client may also communicate with NewRelic's servers.
+Future versions of the NextCapital Client may also communicate with NewRelic's servers. We will update this documentation if anything changes.
 
 Visit the [NextCapital Privacy Policy](https://www.nextcapital.com/privacy.html) for more information.
 
@@ -120,7 +124,7 @@ This viewport is pretty standard and is likely to be already present on your pag
 Many single-page applications depend on defined URLs (routes) for each page to function. Our UI framework is routerless, meaning that its history system is totally decoupled from the current URL. This means that:
 
 - NextCapital embedded UIs can have history independent of the parent application
-- The parent application does not need to define routes for NextCapital UIs
+- The parent application does not need to define routes for pages within NextCapital UIs
 - There will not be a conflict with any defined routes on the parent application
 
 One less thing to worry about!
