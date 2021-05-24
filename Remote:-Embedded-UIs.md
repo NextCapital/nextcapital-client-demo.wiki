@@ -84,7 +84,7 @@ The `EmbeddingPlanning` embed displays a full end-to-end experience for workplac
 - doc vault
 - etc...
 
-This is essentially the same experience that the deployed application has for workplace users.
+This is essentially the same experience that the deployed application has for workplace users. There are some minor differences. For example, a session timeout popups appears in our deployed app, but not the embedded version (we expect the wrapping app to handle this).
 
 ## Singular?
 Yes. Only one instance of this can/should exist at once, and this embed will maintain state between mounts.
