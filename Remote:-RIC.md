@@ -21,6 +21,8 @@
 
 The Retirement Income Calculator (RIC) module provides a means for interacting with the RIC API.
 
+🚨 This is not yet hooked up to the live RIC API. It currently returns stubbed example data. 🚨 
+
 NOTE: This module is only exposed for certain solutions.
 
 ## `hasLoaded() : boolean`
