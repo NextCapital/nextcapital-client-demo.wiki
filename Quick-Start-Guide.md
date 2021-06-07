@@ -49,7 +49,6 @@ export async function startNextCapitalClient() {
       accessType: ENVIRONMENT_ACCESS_TYPE.PROXY,
       trackingEnabled: true,
       endpoint: '/nc-api', // your server will need to implement
-      authEndpoint: '/nc-auth' // your server will need to implement
     }
   });
 }
@@ -69,10 +68,12 @@ startNextCapitalClient();
 
 ```
 
-# Authenticate
+# Authenticate 
 Once the client has configured (meaning that the remote client is ready), we need to authenticate to it before anything can happen. Please see our docs on Authentication and the remote client for more.
 
-## Example
+If you built a proxy that provides authentication, you're all set after the `configure` call completes! Otherwise, you need to make a call to `Authentication.authenticate` before the client can be used.
+
+## Direct Access Example
 
 This examples expands on the previous one, authenticating using a JWT:
 
@@ -96,10 +97,10 @@ export async function startNextCapitalClient() {
     solutionId: 'examplePartner',
     environment: {
       environmentClass: ENVIRONMENT_CLASS.UAT,
-      accessType: ENVIRONMENT_ACCESS_TYPE.PROXY,
+      accessType: ENVIRONMENT_ACCESS_TYPE.DIRECT_CORS_PROXY,
       trackingEnabled: true,
       endpoint: '/nc-api',
-      authEndpoint: '/nc-auth'
+      authEndpoint: '/nc-auth' // needed as well when using this access type
     }
   });
 
@@ -115,13 +116,13 @@ export async function startNextCapitalClient() {
 
 # Using The Remote Client
 
-While the `configure` and `authenticate` calls are going on asynchronously, other parts of the codebase can wait for them to complete, and then use the remote client.
+While the `configure` and `authenticate` (if necessary) calls are going on asynchronously, other parts of the codebase can wait for them to complete, and then use the remote client.
 
 When embedding a UI, we recommend using the the `NextCapitalComponent` React component provided by the local client. This component handles waiting for the remote client to be ready before rendering the embedded content automatically. See documentation on Embedded UIs for more.
 
 For other modules, it makes sense to:
 
-- Check `isClientReady` before attempting to do something synchronously, if the code can run before the client is ready
+- Check `isClientReady` before attempting to do something synchronously, if the code can potentially be run before the client is ready
 - If not yet ready, use `waitForAuthentication` to wait for the configure/authenticate calls to complete before using the client
 
 See the full documentation for the local and remote clients for more.
