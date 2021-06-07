@@ -21,7 +21,7 @@
 
 ## `authenticate(options: object) : Promise`
 
-In situations where there is not a proxy providing auth, the NextCapital client needs to authenticate against the API before it can be used. More details can be found in the `Authentication, Proxies, and Environments` document. When a proxy does provide auth, this method should not be used.
+In situations where there is not a proxy providing auth, the NextCapital client needs to authenticate against the API before it can be used. More details can be found in the `Authentication, Proxies, and Environments` document. When a proxy does provide auth, this method should not be used and will raise an error if called.
 
 The `Authenticate` call primarily registers a `onNeedsAuthentication` callback. This callback should handle establishing a valid session, using one of the login methods (probably `jwtLogin`). This callback will be called both immediately and whenever the authentication is lost (eg: token expired).
 
