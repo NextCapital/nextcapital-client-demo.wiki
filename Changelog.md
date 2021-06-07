@@ -10,6 +10,34 @@
 - tres
 -->
 
+# v2.0.0
+
+- UAT Date: 6/16/2021 (local client available on `npm` now)
+- Prod Date: 6/29/2021
+
+## Changes and Migration Guide
+
+- The "RIC" endpoint for certain solutions has been removed, as it was incomplete/unused.
+- There are some breaking changes to `ENVIRONMENT_ACCESS_TYPE`
+  - The `DIRECT` access type can no longer use a proxy at all.
+  - The `DIRECT_CORS_PROXY` access type has been added to support a proxy for CORS purposes, where the Proxy does not provide auth. The client still need to authenticate.
+  - The `PROXY` access type is now exclusively for cases where the proxy provides auth. As a reminder, this is our preferred approach for production.
+- There are some changes when `PROXY` access type is used:
+  - The `Authentication.authenticate` method is no longer required in this case, as we already have auth! In fact, the method will raise an error if you try to use it with the `PROXY` access type.
+  - Likewise, the `Authentication.credentialLogin` and `Authentication.jwtLogin` will raise an error when `PROXY` access type is used.
+  - The `configure` call for the `PROXY` access type will perform some logic previously handled by the `Authentication.authenticate` call
+
+### v1.0 Support Immediately Dropped
+As no partners are currently live in production with v1.0, support will immediately be dropped. The remote client will no longer receive updates, which means that it will eventually stop working against our servers.
+
+### Heads Up
+We are considering further breaking changes to:
+
+- Unify the `configure` and `authenticate` calls
+- Remove the need to specify a `solutionId`, instead using the solution for the user
+
+As these would be breaking changes, they would require another major version. Continuing support for v2.0 will depend on if a partner goes live with it before v3.0 is released.
+
 # v1.2.3
 
 - UAT Date: (no breaking changes)
