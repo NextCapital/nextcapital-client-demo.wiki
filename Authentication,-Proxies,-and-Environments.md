@@ -103,18 +103,18 @@ request.setHeader('Authorization', `Bearer ${token}`);
 
 The UI client will also not need to ever hit the auth server directly in this case. So, no `authEndpoint` needs to be provided to the `configure` call, and no auth proxy needs to be created.
 
-You will need to provide the UI either a cookie or a token if your proxy provides auth. If a cookie is used, you will need to ensure that CSRF protections are in place. You can ensure that the CSRF (or some other) token is included on all requests from the NextCapital Client by using the `Authentication.setHeader` API.
+You will need to provide the UI either a cookie or a token. If a cookie is used, you will need to ensure that CSRF protections are in place. You can ensure that the CSRF (or some other) token is included on all requests from the NextCapital Client by using the `Authentication.setHeader` API.
 
-For performance reasons, be sure to re-use the same token between requests (as much as possible) for the same user.
+The client is then always authenticated and does not need to handle auth itself. The proxy also prevents the needs for CORS: all requests appear to come to and from your domain. This access type is our recommended approach, as it is the most secure solution (auth is never exposed to the browser).
 
 ### Proxy Configuration
 
-- We ask that you set timeouts of around 3 minutes. Some requests (eg: forecasts) can take up to a minute in some edge cases.
+- We ask that you set timeouts of around 3 minutes. Some requests (eg: RK syncs, implementations) can take up to a minute in some edge cases.
 - Proxy through the same domain the app is served from to avoid the need for CORS
 - Make sure you always proxy to the same environment as the configured `ENVIRONMENT_CLASS`
 - For development and other non-production environments for your application, please only proxy to SIT or UAT
-
-The client is then always authenticated and does not need to handle auth itself. The proxy also prevents the needs for CORS: all requests appear to come to and from your domain. This access type is our recommended approach, as it is the most secure solution (auth is never exposed to the browser).
+- For performance reasons, be sure to re-use the same token between requests (as much as possible) for the same user.
+- If a 401 (Not Authorized) occurs in a response, try to get a new token and retry the request (once) before returning the 401 to the browser
 
 ## Direct API Access (Not Recommended)
 This access is used when the `ENVIRONMENT_ACCESS_TYPE` is set to `DIRECT` or `DIRECT_CORS_PROXY` on the `configure` call. In this case, authentication is handled client-side via the `Authentication` module.
@@ -161,7 +161,7 @@ Direct API access (where the browser requests directly from the NextCapital doma
 2. Use the `DIRECT` `ENVIRONMENT_ACCESS_TYPES` entry on the `configure` call
 3. If using `DIRECT` access instead of `DIRECT_CORS_PROXY`, a `hostfile` entry which points your CORS-whitelisted domain to `127.0.0.1` (localhost) is likely necessary in this case. You may need also SSL configured locally for development in this case. Direct access will not work outside of a whitelisted domain.
 
-This is highly not recommended. Please contact us: We can assist you in building a proxy-based solution.
+This approach is not recommended. Please contact us: We can assist you in building a proxy-based solution.
 
 ## Environments and Deployments
 
@@ -179,7 +179,7 @@ NextCapital has three main environments:
   - What your users actually use
   - Updated every two weeks
 
-The remote client will follow this same deployment schedule: updated code will first appear in SIT, then UAT, then production. As noted elsewhere, we will make sure that any updated local client is published on `npm` in time for the UAT deployment.
+The remote client will follow this same deployment schedule: updated code will first appear in SIT, then UAT, then production. As noted elsewhere, we will make sure that any updated local client is published on `npm` in time for the UAT deployment. It is possible that a local client on `npm` will not have a corresponding remote client available in higher environments yet (please refer to the environment availability dates on the changelog).
 
 This means that if your code depends on a new feature, you cannot use it in production until the corresponding remote client hits production. This may require some coordination on scheduling. Perhaps the easiest thing to do is wait for the remote client to hit production before updating your code to use it.
 
