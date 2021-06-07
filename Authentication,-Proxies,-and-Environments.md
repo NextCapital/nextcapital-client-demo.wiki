@@ -6,6 +6,8 @@ This document outlines how to use the OAuth 2.0 JWT Bearer Flow to obtain autho
 1. Exchange the bearer token for an access token
 1. Use the access token to access the NextCapital API
 
+While the Bearer Flow is the only supported method in Production, there is also an endpoint for credential-based login that works for development purposes in lower environments. See the demo repo code for an example, as these docs are exclusive to the Bearer Flow.
+
 ## Create a Bearer Token
 To create a valid JWT we highly recommend using a popular, maintained, open source library to handle the construction of the token. The choice of library depends on your programming language. For example, if you use ruby consider [ruby-jwt](https://github.com/jwt/ruby-jwt); if you use node consider [jsonwebtoken](https://www.npmjs.com/package/jsonwebtoken). 
 
@@ -79,9 +81,11 @@ JWT.encode(claims, private_key, "RS256")
 ```
 
 ## Exchange a Bearer Token
-Once the bearer token has been constructed, it must be exchanged against the NextCapital authorization servers for an API access token. See the `Quick Start Guide` for information on how to use the `authenticate` call with a JWT.
+Once the bearer token has been constructed, it must be exchanged against the NextCapital authorization servers for an API access token.
 
-Once the `jwtLogin` occurs, the NextCapital Client will exchange the bearer assertion for an API access token. NextCapital's authorization server will verify the following before issuing the access token:
+We recommend that your server performs this exchange, and then provides the token on proxied requests from the client. Alternatively, you can perform the token exchange client-side. See the `Quick Start Guide` for information on how to initialize the client using either method.
+
+NextCapital's authorization server will verify the following before issuing the access token:
 
 1. The signature is valid and has not been tampered with
 1. The bearer assertion is not currently expired
@@ -90,13 +94,35 @@ Once the `jwtLogin` occurs, the NextCapital Client will exchange the bearer asse
 
 Upon successfully exchanging the bearer assertion for an access token the NextCapital Client is ready for use.
 
-## Proxy API Access
-This access is used when the `ENVIRONMENT_ACCESS_TYPE` is set to `PROXY` on the `configure` call. The primary purpose of using a proxy is to avoid issues with CORS (Cross-Origin Resource Sharing), but there are some other potential advantages:
+## Proxy API Access (Recommended)
+This access is used when the `ENVIRONMENT_ACCESS_TYPE` is set to `PROXY` on the `configure` call. The proxy then performs the token exchange and sets the `Authorization` header correctly on proxied requests. For example:
 
-- All requests appear to come to and from your domain
-- The proxy can handle adding authentication headers, improving security
+```
+request.setHeader('Authorization', `Bearer ${token}`);
+```
 
-### Local Development
+The UI client will also not need to ever hit the auth server directly in this case. So, no `authEndpoint` needs to be provided to the `configure` call, and no auth proxy needs to be created.
+
+You will need to provide the UI either a cookie or a token if your proxy provides auth. If a cookie is used, you will need to ensure that CSRF protections are in place. You can ensure that the CSRF (or some other) token is included on all requests from the NextCapital Client by using the `Authentication.setHeader` API.
+
+For performance reasons, be sure to re-use the same token between requests (as much as possible) for the same user.
+
+### Proxy Configuration
+
+- We ask that you set timeouts of around 3 minutes. Some requests (eg: forecasts) can take up to a minute in some edge cases.
+- Proxy through the same domain the app is served from to avoid the need for CORS
+- Make sure you always proxy to the same environment as the configured `ENVIRONMENT_CLASS`
+- For development and other non-production environments for your application, please only proxy to SIT or UAT
+
+The client is then always authenticated and does not need to handle auth itself. The proxy also prevents the needs for CORS: all requests appear to come to and from your domain. This access type is our recommended approach, as it is the most secure solution (auth is never exposed to the browser).
+
+## Direct API Access (Not Recommended)
+This access is used when the `ENVIRONMENT_ACCESS_TYPE` is set to `DIRECT` or `DIRECT_CORS_PROXY` on the `configure` call. In this case, authentication is handled client-side via the `Authentication` module.
+
+- When `DIRECT` is used, the browser directly hits NC Servers using CORS. We need to whitelist your domain for this to work.
+- When `DIRECT_CORS_PROXY` is used, a proxy exists to prevent the need for CORS only. The proxy does NOT provide auth.
+
+### Local Development (CORS Proxy)
 When developing locally, a proxy will likely need to be used to avoid CORS issues when serving from `localhost`. The popular `webpack-dev-server` project can handle this for you. Here is an example snippet of `webpack.config.js` that proxies to the SIT environment.
 
 ```javascript
@@ -121,43 +147,21 @@ Within the `configure` call in the local client, this config should work:
 ```javascript
 {
   environmentClass: ENVIRONMENT_CLASS.SIT,
-  accessType: ENVIRONMENT_ACCESS_TYPE.PROXY,
+  accessType: ENVIRONMENT_ACCESS_TYPE.DIRECT_CORS_PROXY,
   trackingEnabled: true,
   endpoint: '/nc-api',
   authEndpoint: '/nc-as'
 }
 ```
 
-An alternative to the proxy is to use `DIRECT` access.  A `hostfile` entry which points your CORS-whitelisted domain to `127.0.0.1` (localhost) is necessary in this case. You may need also SSL configured locally for development in this case.
-
-### Using a Proxy With Auth (Required)
-The proxy can handle auth by setting the `Authorization` header correctly on each intercepted request with a valid NextCapital API token. For example:
-
-```
-request.setHeader('Authorization', `Bearer ${token}`);
-```
-
-When this is done, we would not expect the `onNeedsAuthentication` callback from the `authenticate` call to occur. The callback should probably trigger an error message in your app in this case, and return a rejected promise.
-
-The UI client will also not need to ever hit the auth server directly in this case. So, no `authEndpoint` needs to be provided to the `configure` call, and no auth proxy needs to be created.
-
-You will need to provide the UI either a cookie or a token if your proxy provides auth. If a cookie is used, you will need to ensure that CSRF protections are in place. You can ensure that the CSRF (or some other) token is included on all requests from the NextCapital Client by using the `Authentication.setHeader` API.
-
-For performance reasons, be sure to re-use the same token between requests (as much as possible) for the same user.
-
-### Proxy Configuration
-
-- We ask that you set timeouts of around 3 minutes. Some requests (eg: forecasts) can take up to a minute in some edge cases.
-- Proxy through the same domain the app is served from to avoid the need for CORS
-- Make sure you always proxy to the same environment as the configured `ENVIRONMENT_CLASS`
-- For development and other non-production environments for your application, please only proxy to SIT or UAT
-
-## Direct API Access (CORS)
-Direct API access (requesting directly from the NextCapital domains) is also possible.
+### Direct API Access (No CORS Proxy)
+Direct API access (where the browser requests directly from the NextCapital domains using CORS) is also possible.
 
 1. Contact NextCapital and let us know that you do not want to proxy. We will need to CORS whitelist your domains.
 2. Use the `DIRECT` `ENVIRONMENT_ACCESS_TYPES` entry on the `configure` call
-3. Have a proxy solution for local development, such as our example above. Direct access will not work outside of production.
+3. If using `DIRECT` access instead of `DIRECT_CORS_PROXY`, a `hostfile` entry which points your CORS-whitelisted domain to `127.0.0.1` (localhost) is likely necessary in this case. You may need also SSL configured locally for development in this case. Direct access will not work outside of a whitelisted domain.
+
+This is highly not recommended. Please contact us: We can assist you in building a proxy-based solution.
 
 ## Environments and Deployments
 
