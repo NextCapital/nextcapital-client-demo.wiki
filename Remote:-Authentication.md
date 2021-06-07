@@ -21,13 +21,13 @@
 
 ## `authenticate(options: object) : Promise`
 
-Before the NextCapital Client can actually be used, we need to authenticate against the API. More details can be found in the `Authentication, Proxies, and Environments` document.
+In situations where there is not a proxy providing auth, the NextCapital client needs to authenticate against the API before it can be used. More details can be found in the `Authentication, Proxies, and Environments` document. When a proxy does provide auth, this method should not be used.
 
-The `Authenticate` call primarily registers a `onNeedsAuthentication` callback. This callback should handle establishing a valid session, using one of the login methods (probably `jwtLogin`). This callback will be called both immediately (unless a proxy provides authentication) and whenever the authentication is lost.
+The `Authenticate` call primarily registers a `onNeedsAuthentication` callback. This callback should handle establishing a valid session, using one of the login methods (probably `jwtLogin`). This callback will be called both immediately and whenever the authentication is lost (eg: token expired).
 
 Our API client is smart enough to call the registered `onNeedsAuthentication` if a request fails due to auth being lost. Once auth is restored, it will automatically retry the request.
 
-This method can only be called once. Future attempts to call this method will reject. The token will be stored only in-memory, so auth will be lost after a page refresh.
+This method can only be called once. Future attempts to call this method will reject. The token will be stored only in-memory, so auth will be lost after a page refresh. You'll need to manually handle any session storage for the token.
 
 ### Interface
 
@@ -66,7 +66,7 @@ export async function example() {
 
 ## `hasAuthenticated() : boolean`
 
-Returns `true` if the `authenticate` call has occurred. Notably, this can still return `true` if the `authenticate` call is still running. So, the `hasSession` should be used to check for an active session.
+Returns `true` if the `authenticate` call has occurred or if the `PROXY` access type is used. Notably, this can still return `true` if the `authenticate` call is still running. So, the `hasSession` should be used to check for an active session.
 
 ### Example
 
@@ -86,7 +86,7 @@ export async function example() {
 
 ## `hasSession() : boolean`
 
-Returns `true` if the `authenticate` call has completed, and there is an active session. 
+Returns `true` if the `authenticate` call has completed (or the `PROXY` access type is used), and there is an active session. 
 
 Notably, this means that the session was active _as of the most recent API call_. If the session has expired in the meantime, this can incorrectly return `true`. However, on the next API request, we'll detect this and call `onNeedsAuthentication`.
 
@@ -128,7 +128,9 @@ export async function example() {
 
 ## `waitForAuthentication() : Promise`
 
-Returns a promise that will resolve once the `authenticate` call completed. If the `authenticate` call rejects, so will this.
+Returns a promise that will resolve once the `authenticate` call completed (if required). If the `authenticate` call rejects, so will this.
+
+When the `PROXY` access type is used, the will resolve immediately after the `configure` call completes.
 
 ### Example
 
@@ -148,6 +150,8 @@ export async function example() {
 Logs in using a username/password. This generally only makes sense in development scenarios and should not be used in production.
 
 This method should only be called inside of `onNeedsAuthentication`. It will raise an error if `authenticate` has not been called.
+
+If the `PROXY` access type is used, this method will raise an error. The client should never attempt to authenticate in this case.
 
 ### Interface
 
@@ -182,6 +186,8 @@ export async function example(username, password) {
 Logs in using a JWT. This should be used in production.
 
 This method should only be called inside of `onNeedsAuthentication`. It will raise an error if `authenticate` has not been called.
+
+If the `PROXY` access type is used, this method will raise an error. The client should never attempt to authenticate in this case.
 
 ### Interface
 
