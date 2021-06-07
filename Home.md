@@ -49,16 +49,16 @@ The remote client will update automatically with the NextCapital deployment sche
 
 The local client is strongly [semantically versioned](https://semver.org/). The local and remote clients are tied together and guaranteed to be compatible with each other. As long as partners always use the latest published major version of the local client, everything will remain compatible with production-deployed NextCapital backend APIs. 
 
-However, the older major versions of the local/remote clients are NOT guaranteed to be compatible with the production-deployed NextCapital backend API. Thus, major version updates to the local client are mandatory, as the NextCapital Client may stop working if an older version is used that is incompatible with the production-deployed NextCapital API.
+However, the older major versions of the local/remote clients are NOT guaranteed to be compatible with the production-deployed NextCapital backend API. Thus, major version updates to the local client are mandatory, as the NextCapital Client may stop working if an older version is used that is unsupported and thus incompatible with the production-deployed NextCapital API.
 
 We pledge to:
 
 - Ensure that changes to the remote client remain compatible with the current version of the local client, if possible
   - We hope major/mandatory updates will be relatively rare
-- Provide two weeks notice of any mandatory updates before changes are deployed to production
-  - Version will be ready on `npm` when the breaking changes reach the UAT environment
+- Provide at least two weeks notice of any mandatory updates before changes are deployed to production
+  - Version will be ready on `npm` before the breaking changes reach the UAT environment
   - Most updates will just require bumping the `npm` version and adjusting to any breaking changes (if any). 
-  - The old remote client will continue to work for a full production deployment cycle
+  - The old local/remote client will continue to work for the full support lifecycle (see below)
 - Provide guidance on how to migrate, along with a full changelog and updated documentation, for each update
 
 Minor/patch updates are highly encouraged, but not mandatory. The remote client will remain compatible as long as the major version of the local client matches.
@@ -70,6 +70,17 @@ Minor/patch updates are highly encouraged, but not mandatory. The remote client 
 
 - For the full version history/changelog, see the 'Changelog' document.
 - For information on dependencies and interactions of the NextCapital Client with your application, see the `Dependencies and Runtime` document.
+
+### Support For Older Versions
+
+When a major version is released, we will support for the old version until (whichever comes first):
+
+- All active partners have upgraded
+- Six months have passed
+
+This means you have six months to upgrade to a major version once it is released. This may also mean that multiple versions are supported at once. Our currently supported versions are:
+
+- v2.0 (latest)
 
 ### Testing in SIT and UAT encouraged
 We highly encourage partners to test their NextCapital Client integrations against SIT and UAT. The remote client will follow the normal NextCapital deployment process. If an issue comes up, let NextCapital know and we can get it resolved *before* code hits production!
