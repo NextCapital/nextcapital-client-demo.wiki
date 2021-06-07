@@ -33,14 +33,14 @@ React, in particular, requires a single shared instance for all code on your pag
 - `lodash`
 
 ## Browser Support
-The NextCapital Client supports the same set of browsers that our NextCapital-hosted UIs do. Usually, this means the last two versions of:
+The NextCapital Client supports the same set of browsers that our NextCapital-hosted UIs do. This means at least the last two versions of:
 
 - Chrome
 - Edge (Chromium-based)
 - Safari
 - Firefox
 
-The client may fail to run on an unsupported browser (eg: IE11).
+In practice, we do support older versions of these browsers than the last two as well. Please contact us for specifics. The client may fail to run on an unsupported browser (eg: IE11).
 
 # Runtime Interactions
 
@@ -61,7 +61,7 @@ If you encounter an issue with a CSS conflict, please let us know so that we can
 
 ## Scripts and Global Variables
 
-Currently, the local client's `configure` call will attach two scripts to the `body` element:
+Currently, the local client's `configure` call will attach these scripts to the `body` element:
 
 - PDFJS
 - Plaid
@@ -75,9 +75,9 @@ We use Plaid to add synced accounts from outside institutions. Plaid will be dow
 
 https://cdn.plaid.com/link/v2/stable/link-initialize.js
 
-This will define a `PDFJS` and `Plaid` global variable. If your application also uses PDFJS or Plaid, please let us know, and we can hopefully come to some resolution.
+These will define a `PDFJS` and `Plaid` global variables. If your application also uses PDFJS or Plaid, please let us know, and we can hopefully come to some resolution.
 
-PDFJS needs to be included as a separate script since it depends on a Web Worker to function with a high degree of performance, and web workers and webpack do not get along.
+PDFJS needs to be included as a separate script since it depends on a Web Worker to function with a high degree of performance, and web workers and webpack do not currently get along.
 
 Meanwhile, the remote client will define a `NextCapitalClient` global variable. We do not recommend accessing this directly, instead use `getClient` or `waitForConfiguredClient` from the local client.
 
@@ -93,7 +93,7 @@ To support great accessibility and keyboard navigation, we attach a `blocks-usin
 
 ## Future Potential React Incompatibilities
 
-We currently depend on React 16 or 17. NextCapital embedded UIs will not work in a React 15-based application. React 16+ has many known deprecation warnings in it when compared to React 15. While our embedded UI code should not trigger these warnings, you should make sure your application does not either.
+We currently depend on React 16 or 17. NextCapital embedded UIs will not work in a React 15-based application. React 16+ introduces many new deprecation warnings compared to React 15. While our embedded UI code should not trigger these warnings, you should make sure your application does not either in order to ease future upgrades.
 
 NextCapital will make effort to upgrade to latest supported versions of all of the externalized dependencies, including React. This is a best-practice we recommend for your application as well.
 
@@ -105,9 +105,7 @@ Any major version updates would be communicated by NextCapital in advance, and r
 The NextCapital Client is designed to not interact with browser storage (local storage, session storage, indexedDB, etc...) at all. So, there should be no fear of impacts from browser storage collisions.
 
 ## Tracking/Analytics (Segment/NewRelic)
-NextCapital uses [segment.io](https://segment.io) for analytics. When `trackingEnabled` is `true` on the `environment` config (as we recommend), expect occasional traffic to Segment's servers.
-
-Future versions of the NextCapital Client may also communicate with NewRelic's servers. We will update this documentation if anything changes.
+NextCapital uses [segment.io](https://segment.io) for analytics. When `trackingEnabled` is `true` on the `environment` config (as we recommend), expect occasional traffic to Segment's servers. We will update this documentation if anything changes.
 
 Visit the [NextCapital Privacy Policy](https://www.nextcapital.com/privacy.html) for more information.
 
