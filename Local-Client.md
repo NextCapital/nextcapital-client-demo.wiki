@@ -29,7 +29,9 @@ This call, which should go early in application initialization logic, is respons
 
 This call can only occur once: the configuration cannot be changed once it is set. Calls after the first will throw an error. To hook into the promise for the configure call after the fact, use `waitForConfiguredClient`.
 
-Once configured, the remote client still needs to call `Authentication.authenticate` before it is ready to be used.
+Once configured, if the `PROXY` environment `accessType` is not used, the remote client will needs to call `Authentication.authenticate` before it is ready to be used. No `authenticate` call is necessary if the `PROXY` access type is used.
+
+NOTE: When the `PROXY` access type is used, the `configure` call will perform the sync with the Record Keeper. This call can be slow. Otherwise, this call is performed by the `Authentication.authenticate` call.
 
 ### Interface
 
@@ -43,10 +45,10 @@ Once configured, the remote client still needs to call `Authentication.authentic
       - The config for the environment, which determines where NextCapital API requests will be routed to. See the `Authentication, Proxies, and Environments` document for more.
       - schema:
          - `environmentClass` (string) - _required_: The value from the `ENVIRONMENT_CLASS` enum corresponding to the NextCapital environment to target.
-         - `accessType` (string) - _required_: The value from the `ENVIRONMENT_ACCESS_TYPE` that determines how the API will be hit.
+         - `accessType` (string) - _required_: The value from the `ENVIRONMENT_ACCESS_TYPE` that determines how the API will be hit. See the authentication documentation for more information.
          - `trackingEnabled` (boolean) - _required_: Whether or not to enable NextCapital's analytics tracking. We recommend setting this to `true`.
-         - `endpoint` (string) - _conditionally required_: If using the `PROXY` access type, this is the endpoint for the proxy for API requests. The proxy should target a NextCapital API endpoint.
-         - `authEndpoint` (string) - _conditionally required_: If using the `PROXY` access type, this is the endpoint for the proxy for auth requests. The proxy should target a NextCapital auth endpoint. This is only required if your proxy does not provide the authentication header. In this case, this is optional and will not be used from the UI.
+         - `endpoint` (string) - _conditionally required_: If using the `PROXY`/`DIRECT_CORS_PROXY` access type, this is the endpoint for the proxy for API requests. The proxy should target a NextCapital API endpoint.
+         - `authEndpoint` (string) - _conditionally required_: If using the `DIRECT_CORS_PROXY` access type, this is the endpoint for the proxy for auth requests. The proxy should target a NextCapital auth endpoint. This is NOT required when the `PROXY` access type is used.
 
 #### Return Value
 A promise that will resolve with the remote client or reject with any error.
@@ -67,7 +69,7 @@ export async function example() {
   const client = await configure({
     environment: {
       environmentClass: ENVIRONMENT_CLASS.SIT,
-      accessType: ENVIRONMENT_ACCESS_TYPE.PROXY,
+      accessType: ENVIRONMENT_ACCESS_TYPE.DIRECT_CORS_PROXY,
       trackingEnabled: true,
       endpoint: '/nc-api',
       authEndpoint: '/nc-auth'
@@ -150,7 +152,7 @@ export async function example() {
 
 ## `waitForAuthentication() : Promise<NextCapitalClient>`
 
-Returns a promise that resolves with the configured remote client after an active session has been established.
+Returns a promise that resolves with the configured remote client after an active session has been established. When the `PROXY` access type is used, this will resolve immediately after the `configure` call.
 
 ### Example
 
@@ -306,15 +308,16 @@ The `ENVIRONMENT_CLASS` lists the set of NextCapital environments to target for 
 
 - `ENVIRONMENT_CLASS.SIT` (bleeding-edge backend code, updated daily)
 - `ENVIRONMENT_CLASS.UAT` (recommended for development/test environments)
-- `ENVIRONMENT_CLASS.PRODUCTION` (recommended for production)
+- `ENVIRONMENT_CLASS.PRODUCTION` (use for production)
 
 There are some other environments on this enum that are primary for NextCapital-internal use.
 
 ## `ENVIRONMENT_ACCESS_TYPE` enum
 
-This enum contains two entries:
+This enum contains three entries:
 
-- `ENVIRONMENT_ACCESS_TYPE.DIRECT` for when the NC API is hit directly
-- `ENVIRONMENT_ACCESS_TYPE.PROXY` for when the NC API is hit via a proxy
+- `ENVIRONMENT_ACCESS_TYPE.DIRECT` for when the NC API is hit directly from the browser
+- `ENVIRONMENT_ACCESS_TYPE.DIRECT_CORS_PROXY` for when the NC API is hit via a proxy that does not provide auth
+- `ENVIRONMENT_ACCESS_TYPE.PROXY` for when the NC API is hit via a proxy that provides auth
 
 See the `Authentication, Proxies, and Environments` document for more.
