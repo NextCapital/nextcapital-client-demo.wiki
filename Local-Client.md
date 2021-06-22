@@ -40,7 +40,10 @@ NOTE: When the `PROXY` access type is used, the `configure` call will perform th
 - `options` (object) - _required_
   - The configuration for the `configure` call
   - schema:
-    - `solutionId` (string) - _required_: The `solutionId` for the product at NextCapital. This is used to determine what CSS/remote client to download. Ask NextCapital what value to use if you are unsure.
+    - `solutionId` (string) - _required_: The `solutionId` for the product at NextCapital. This is used to determine what CSS/remote client to download.
+      - Should be dash-separated, eg: `tenant-advisor`.
+      - Ask NextCapital what value to use if you are unsure.
+      - Need our server to determine this value? A refactor is required, but possible. Please contact us.
     - `environment` (object) - _required_
       - The config for the environment, which determines where NextCapital API requests will be routed to. See the `Authentication, Proxies, and Environments` document for more.
       - schema:
