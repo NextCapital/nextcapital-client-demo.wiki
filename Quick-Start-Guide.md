@@ -43,7 +43,7 @@ import {
 
 export async function startNextCapitalClient() {
   const client = await configure({
-    solutionId: 'examplePartner',
+    solutionId: 'example-partner', // dash-separated
     environment: {
       environmentClass: ENVIRONMENT_CLASS.UAT,
       accessType: ENVIRONMENT_ACCESS_TYPE.PROXY,
@@ -94,7 +94,7 @@ async function authWithJWT(client) {
 export async function startNextCapitalClient() {
   // first, configure the client
   const client = await configure({
-    solutionId: 'examplePartner',
+    solutionId: 'example-partner', // dash-separated
     environment: {
       environmentClass: ENVIRONMENT_CLASS.UAT,
       accessType: ENVIRONMENT_ACCESS_TYPE.DIRECT_CORS_PROXY,
