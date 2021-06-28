@@ -10,6 +10,15 @@
 - tres
 -->
 
+# v2.1.0
+
+- UAT Date: 7/14/2021 (local client available on `npm` now)
+- Prod Date: 7/27/2021
+
+## Changes and Migration Guide
+- Added `onModalPushed`, `onModalPopped`, `onPagePushed`, and `onPagePopped` callbacks to `EmbeddingPlanning`
+- Fixes to prevent unnecessary/spurious React `PropTypes` warnings
+
 # v2.0.0
 
 - UAT Date: 6/16/2021 (local client available on `npm` now)
