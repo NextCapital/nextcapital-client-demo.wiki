@@ -91,12 +91,17 @@ Yes. Only one instance of this can/should exist at once, and this embed will mai
 
 ## Options
 
-- `onExit` (function) - _optional_: Callback called when the experience exits without enrolling. This may not ever happen in certain configurations of the application. The parent app should navigate away when this occurs.
+- `onExit` (function) - _optional_: Callback called when the experience exits (either without enrolling or after enrolling). This may not ever happen in certain configurations of the application. The parent app should navigate away when this occurs.
+  - NOTE: If your iFrame integration depends on the `REIDRECT` `postMessage` even, you should use `onExit` instead.
 - `onEnrolled` (function) - _required_: Callback called when the user completes enrollment.
 - `onEnrollmentStart` (function) - _optional_: Callback called when the user starts the enrollment process. The primary purpose of this callback if for the parent application to disable navigation while the enrollment processes.
 - `onUnenrolled` (function) - _required_: Callback called when the user complete unenrollment.
 - `onUnenrollmentStart` (function) - _optional_: Callback called when the user starts the unenrollment process. The primary purpose of this callback if for the parent application to disable navigation while the unenrollment processes.
 - `onError` (function) - _required_: Callback called when the embed experiences a fatal error (either from React failing to render or the API). While the embed will also display an error message, the parent application can use this to display their own.
+- `onModalPushed` (function) - _optional_: Called whenever a modal is pushed onto history.
+- `onModalPopped` (function) - _optional_: Called whenever a modal is popped from history.
+- `onPagePushed` (function) - _optional_: Called whenever a page is pushed onto history. NOTE: Will occur immediately.
+- `onPagePopped` (function) - _optional_: Called whenever a page is popped from history.
 
 Any optional callbacks that are not provided will simply be no-ops. The return value of all callbacks is ignored.
 
