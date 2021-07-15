@@ -109,6 +109,7 @@ The client is then always authenticated and does not need to handle auth itself.
 
 ### Proxy Configuration
 
+- Avoid filtering any request and response headers. Our code is dependent upon these being passed in full.
 - We ask that you set timeouts of around 3 minutes. Some requests (eg: RK syncs, implementations) can take up to a minute in some edge cases.
 - Proxy through the same domain the app is served from to avoid the need for CORS
 - Make sure you always proxy to the same environment as the configured `ENVIRONMENT_CLASS`
