@@ -10,6 +10,14 @@
 - tres
 -->
 
+# 2.1.1
+
+- UAT Date: 11/03/2021 (local client available on `npm` now)
+- Prod Date: 11/16/2021
+
+## Changes and Migration Guide
+- Added an internal NC-Only environment
+
 # v2.1.0
 
 - UAT Date: 7/14/2021 (local client available on `npm` now)
