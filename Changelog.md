@@ -10,6 +10,15 @@
 - tres
 -->
 
+# 2.1.2
+
+- UAT Date: 04/06/2022 (local client available on `npm` now)
+- Prod Date: 04/19/2022
+
+## Changes and Migration Guide
+- The NC-Client will now only attach PDFJS if it is missing
+- The NC-Client will throw an error if Plaid is already attached to prevent misconfigurations
+
 # 2.1.1
 
 - UAT Date: 11/03/2021 (local client available on `npm` now)
