@@ -75,7 +75,11 @@ We use Plaid to add synced accounts from outside institutions. Plaid will be dow
 
 https://cdn.plaid.com/link/v2/stable/link-initialize.js
 
-These will define a `PDFJS` and `Plaid` global variables. If your application also uses PDFJS or Plaid, please let us know, and we can hopefully come to some resolution.
+These will define a `PDFJS` and `Plaid` global variables. If your application also uses PDFJS or Plaid, please let us know, and we can hopefully come to some resolution. Do note that if you use either of these today the following may occur:
+* If `PDFJS` is already present, we'll use it if it is compatible version (1.x), and otherwise throw an error
+* If `Plaid` is already present, we will throw an error to prevent configuration mismatches
+
+
 
 PDFJS needs to be included as a separate script since it depends on a Web Worker to function with a high degree of performance, and web workers and webpack do not currently get along.
 
