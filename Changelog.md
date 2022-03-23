@@ -10,6 +10,14 @@
 - tres
 -->
 
+# 2.2.0
+
+- UAT Date: 04/06/2022 (local client available on `npm` now)
+- Prod Date: 04/19/2022
+
+## Changes and Migration Guide
+- Added an optional `bootstrapCallback` parameter to the `configure` function which allows for extra setup like adding request headers before any requests are sent
+
 # 2.1.2
 
 - UAT Date: 04/06/2022 (local client available on `npm` now)
