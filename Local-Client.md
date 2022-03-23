@@ -53,8 +53,9 @@ NOTE: When the `PROXY` access type is used, the `configure` call will perform th
          - `endpoint` (string) - _conditionally required_: If using the `PROXY`/`DIRECT_CORS_PROXY` access type, this is the endpoint for the proxy for API requests. The proxy should target a NextCapital API endpoint.
          - `authEndpoint` (string) - _conditionally required_: If using the `DIRECT_CORS_PROXY` access type, this is the endpoint for the proxy for auth requests. The proxy should target a NextCapital auth endpoint. This is NOT required when the `PROXY` access type is used.
       - `bootstrapCallback` (Function) - _optional_: A function to be called before the NextCapital client bootstraps itself and makes network requests.
-        - Useful for attaching a header to the client before making any requests
-        - The function is called with `NextCapitalClient` passed in as the only argument
+        - Useful for attaching a header to the client (such as a CSRF token, via `Authentication.setHeader`) before the client makes any requests
+        - The function is called with `NextCapitalClient` passed in as the only argument.
+        - If the callback returns a promise, we will `await` it
 
 #### Return Value
 A promise that will resolve with the remote client or reject with any error.
