@@ -92,6 +92,7 @@ Yes. Only one instance of this can/should exist at once, and this embed will mai
 ## Options
 
 - `onExit` (function) - _optional_: Callback called when the experience exits (either without enrolling or after enrolling). This may not ever happen in certain configurations of the application. The parent app should navigate away when this occurs.
+  - When not embedded, the application typically would log out in these situations.
   - NOTE: If your iFrame integration depends on the `REIDRECT` `postMessage` even, you should use `onExit` instead.
 - `onEnrolled` (function) - _required_: Callback called when the user completes enrollment.
 - `onEnrollmentStart` (function) - _optional_: Callback called when the user starts the enrollment process. The primary purpose of this callback if for the parent application to disable navigation while the enrollment processes.
