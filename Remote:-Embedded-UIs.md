@@ -39,6 +39,9 @@ This CSS is exceptionally common and likely already present in your application.
 
 NOTE: Some embeds, especially those that are not full applications, may not require the full width or a fixed height. See the documentation for the individual embed for more.
 
+### Ensure All Parent Container Have a Defined Height
+For our CSS to work properly, all elements between the container you are rendering the NextCapital Client into and `<html/>` should have a defined non-`auto` height (eg: `height: 100%` or `height: 500px`). If footers are not sticking to the bottom of the container, this is the likely culprit.
+
 ### Avoid Double Scroll
 
 As noted above, our embedded UIs expect a fixed-height container that can contain scrollable content. This means that if the parent container can also scroll, there will be a "double scrollbar". This provides a poor user experience.
