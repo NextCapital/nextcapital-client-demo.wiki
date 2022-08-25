@@ -146,42 +146,6 @@ export async function example() {
 }
 ```
 
-## `credentialLogin({ username: string, password: string }) : Promise`
-Logs in using a username/password. This generally only makes sense in development scenarios and should not be used in production.
-
-This method should only be called inside of `onNeedsAuthentication`. It will raise an error if `authenticate` has not been called.
-
-If the `PROXY` access type is used, this method will raise an error. The client should never attempt to authenticate in this case.
-
-### Interface
-
-#### Inputs
-
-- `username` (string) - _required_: The username (typically an email)
-- `password` (string) - _required_: The password
-
-#### Return Value
-This method will always return a promise that resolves once the login has occurred and the session is active.
-
-#### Potential Errors
-This method will reject if the username/password are incorrect.
-
-### Example
-
-```javascript
-import { waitForConfiguredClient } from '@nextcapital/client';
-
-export async function example(username, password) {
-  const { Authentication } = await waitForConfiguredClient();
-
-  await Authentication.authenticate({
-    onNeedsAuthentication: () => getJWT().then(() => Authentication.credentialLogin({ username, password }))
-  });
-
-  // should now have a valid session
-}
-```
-
 ## `jwtLogin({ jwt: string }) : Promise`
 Logs in using a JWT. This should be used in production.
 
