@@ -17,7 +17,6 @@
 
 ## Changes and Migration Guide
 - The unused `Authentication.credentialLogin` method is no longer supported and has been removed in favor of `Authentication.jwtLogin`.
--->
 
 # 2.2.0
 
