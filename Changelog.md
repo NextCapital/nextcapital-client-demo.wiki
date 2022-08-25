@@ -10,6 +10,15 @@
 - tres
 -->
 
+# 2.3.0
+
+- UAT Date: 09/07/2022 (local client available on `npm` now)
+- Prod Date: 09/20/2022
+
+## Changes and Migration Guide
+- The unused `Authentication.credentialLogin` method is no longer supported and has been removed in favor of `Authentication.jwtLogin`.
+-->
+
 # 2.2.0
 
 - UAT Date: 04/06/2022 (local client available on `npm` now)
