@@ -69,17 +69,15 @@ Currently, the local client's `configure` call will attach these scripts to the 
 
 We use PDFJS to render stuff like Investor Consent and the Doc Vault. PDFJS will be downloaded from a CDN at:
 
-https://cdn.jsdelivr.net/npm/pdfjs-dist@1.10.100/build/pdf.min.js
+https://cdn.jsdelivr.net/npm/pdfjs-dist@2.4.456/build/pdf.min.js
 
 We use Plaid to add synced accounts from outside institutions. Plaid will be downloaded from a CDN at:
 
 https://cdn.plaid.com/link/v2/stable/link-initialize.js
 
-These will define a `PDFJS` and `Plaid` global variables. If your application also uses PDFJS or Plaid, please let us know, and we can hopefully come to some resolution. Do note that if you use either of these today the following may occur:
-* If `PDFJS` is already present, we'll use it if it is compatible version (1.x), and otherwise throw an error
+These will define `pdfjsLib` and `Plaid` global variables. If your application also uses PDFJS or Plaid, please let us know, and we can hopefully come to some resolution. Do note that if you use either of these today the following may occur:
+* If `pdfjsLib` is already present, we'll use it if it is a compatible version (2.x), and otherwise throw an error
 * If `Plaid` is already present, we will throw an error to prevent configuration mismatches
-
-
 
 PDFJS needs to be included as a separate script since it depends on a Web Worker to function with a high degree of performance, and web workers and webpack do not currently get along.
 
