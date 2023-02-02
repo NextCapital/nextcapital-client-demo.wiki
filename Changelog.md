@@ -10,6 +10,14 @@
 - tres
 -->
 
+# 2.4.0
+
+- UAT Date: 02/08/2023 (local client available on `npm` now)
+- Prod Date: 02/21/2023
+
+## Changes and Migration Guide
+- Updates `PDFJS` dependency (see https://github.com/NextCapital/nextcapital-client-demo/wiki/Dependencies-and-Runtime#scripts-and-global-variables for more)
+
 # 2.3.0
 
 - UAT Date: 09/07/2022 (local client available on `npm` now)
