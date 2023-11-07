@@ -10,7 +10,7 @@ These dependencies will also be passed-into the remote client, allowing it to be
 
 These dependencies are:
 
-- React/ReactDOM 16 or 17
+- React/ReactDOM 16, 17, or 18 (18 is recommended)
 - PropTypes (for React)
 - Lodash
 - moment.js
@@ -89,19 +89,12 @@ Apart from the externalized dependencies from the local client, the remote clien
 
 To render modals, tooltips, popups, etc... the Embedded UIs use [React Portals](https://reactjs.org/docs/portals.html). The client will add an element to `document.body` when the portal displays, and remove it when it hides. So, do not be surprised if some UI content renders outside of its container.
 
+## Avoid React 18 Concurrent Mode
+The `nextcapital-client` is not compatible with React 18's opt-in concurrent rendering support (eg: `useTransition`). Do not render client content as a subtree of something using transitions, or you may experience "tearing" in the UI.
+
 ## Accessibility Helper
 
 To support great accessibility and keyboard navigation, we attach a `blocks-using-keyboard` class to `document.body` whenever we detect that keyboard navigation is being used. This class is used to properly apply focus styles only when keyboard navigation is used.
-
-## Future Potential React Incompatibilities
-
-We currently depend on React 16 or 17. NextCapital embedded UIs will not work in a React 15-based application. React 16+ introduces many new deprecation warnings compared to React 15. While our embedded UI code should not trigger these warnings, you should make sure your application does not either in order to ease future upgrades.
-
-NextCapital will make effort to upgrade to latest supported versions of all of the externalized dependencies, including React. This is a best-practice we recommend for your application as well.
-
-React 17, in particular, is designed to allow different versions of React to be safely used at the same time on a page: https://reactjs.org/blog/2020/08/10/react-v17-rc.html
-
-Any major version updates would be communicated by NextCapital in advance, and require a major version upgrade to the local client.
 
 ## Browser Storage
 The NextCapital Client is designed to not interact with browser storage (local storage, session storage, indexedDB, etc...) at all. So, there should be no fear of impacts from browser storage collisions.
