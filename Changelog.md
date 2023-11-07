@@ -10,6 +10,15 @@
 - tres
 -->
 
+# v2.4.1
+
+- UAT Date: 11/15/2023 (local client available on `npm` now)
+- Prod Date: 12/12/2023
+
+## Changes and Migration Guide
+- Added support for React 18
+- Client remains compatible with React 16 and React 17
+
 # 2.4.0
 
 - UAT Date: 02/08/2023 (local client available on `npm` now)
