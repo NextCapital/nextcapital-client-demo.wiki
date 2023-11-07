@@ -10,7 +10,7 @@
 - tres
 -->
 
-# v2.4.1
+# 2.4.1
 
 - UAT Date: 11/15/2023 (local client available on `npm` now)
 - Prod Date: 12/12/2023
