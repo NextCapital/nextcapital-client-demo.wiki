@@ -232,7 +232,9 @@ const Example = (props) => (
 );
 ```
 
-## `renderRoot` (for rendering outside of React)
+## `renderRoot` (for rendering outside of React) (Deprecated)
+
+**NOTE:** This method is *deprecated* and may be removed in the future. Create a React root and render the component manually instead.
 
 For a non-React application, we can still use `NextCapitalComponent` to render. The static `renderRoot` method provides a shortcut to `ReactDOM.render`, so there is less need to use JSX. For example:
 
