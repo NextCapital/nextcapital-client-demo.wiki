@@ -10,6 +10,22 @@
 - tres
 -->
 
+# 2.6.0
+
+- UAT Date: 8/21/2024 (local client available on `npm` now)
+- Prod Date: 9/3/2024
+
+## Changes and Migration Guide
+- Added support for PDFJS v4
+
+# 2.5.0
+
+- UAT Date: 06/2024 (local client available on `npm` now)
+- Prod Date: 07/2024
+
+## Changes and Migration Guide
+- Added support for the `stg` environment
+
 # 2.4.1
 
 - UAT Date: 11/15/2023 (local client available on `npm` now)
