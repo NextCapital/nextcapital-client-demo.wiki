@@ -12,7 +12,7 @@ Please read the Home.md file for information about the basic architecture of our
 
 While your application does not need to be React-based to render embedded UIs, the embedded UIs will use React to render. If React is not already installed, `npm` will automatically install React according to the dependencies set on the `local` client's `package.json`.
 
-We assume that your application is bundled using Webpack. If not, the local client installed via `npm` does use a [Universal Module Definition (UMD)](https://github.com/umdjs/umd), and therefore has alternative methods to be included within your application.
+We assume that your application is bundled using Webpack. If not, the local client installed via `npm` does use a [Universal Module Definition (UMD)](https://github.com/umdjs/umd), which should be compatible with non-webpack bundlers.
 
 We also assume that you have a local `package.json` file. If you do not, you will need to add one in order to install modules from `npm`.
 
@@ -69,7 +69,7 @@ startNextCapitalClient();
 ```
 
 # Authenticate 
-Once the client has configured (meaning that the remote client is ready), we need to authenticate to it before anything can happen. Please see our docs on Authentication and the remote client for more.
+Once the client has configured (meaning that the remote client is ready), we need to authenticate to it before anything can happen (if proxy auth is not being used). Please see our docs on Authentication and the remote client for more.
 
 If you built a proxy that provides authentication, you're all set after the `configure` call completes! Otherwise, you need to make a call to `Authentication.authenticate` before the client can be used.
 
