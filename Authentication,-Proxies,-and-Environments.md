@@ -6,10 +6,8 @@ This document outlines how to use the OAuth 2.0 JWT Bearer Flow to obtain autho
 1. Exchange the bearer token for an access token
 1. Use the access token to access the NextCapital API
 
-While the Bearer Flow is the only supported method in Production, there is also an endpoint for credential-based login that works for development purposes in lower environments. See the demo repo code for an example, as these docs are exclusive to the Bearer Flow.
-
 ## Create a Bearer Token
-To create a valid JWT we highly recommend using a popular, maintained, open source library to handle the construction of the token. The choice of library depends on your programming language. For example, if you use ruby consider [ruby-jwt](https://github.com/jwt/ruby-jwt); if you use node consider [jsonwebtoken](https://www.npmjs.com/package/jsonwebtoken). 
+To create a valid JWT we highly recommend using a popular, maintained, open-source library to handle the construction of the token. The choice of library depends on your programming language. For example, if you use Ruby consider [ruby-jwt](https://github.com/jwt/ruby-jwt); if you use NodeJS consider [jsonwebtoken](https://www.npmjs.com/package/jsonwebtoken). 
 
 For the encoding algorithm, choose **"RS256"**.
 
@@ -83,7 +81,7 @@ JWT.encode(claims, private_key, "RS256")
 ## Exchange a Bearer Token
 Once the bearer token has been constructed, it must be exchanged against the NextCapital authorization servers for an API access token.
 
-We recommend that your server performs this exchange, and then provides the token on proxied requests from the client. Alternatively, you can perform the token exchange client-side. See the `Quick Start Guide` for information on how to initialize the client using either method.
+We recommend that your server performs this exchange and then provides the resulting access token on all future proxied requests from the client. Alternatively, you can perform the token exchange client-side, but this is highly discouraged. See the `Quick Start Guide` for information on how to initialize the client using either method.
 
 NextCapital's authorization server will verify the following before issuing the access token:
 
@@ -101,7 +99,7 @@ This access is used when the `ENVIRONMENT_ACCESS_TYPE` is set to `PROXY` on the 
 request.setHeader('Authorization', `Bearer ${token}`);
 ```
 
-The UI client will also not need to ever hit the auth server directly in this case. So, no `authEndpoint` needs to be provided to the `configure` call, and no auth proxy needs to be created.
+The UI client will also not need to ever hit the auth server directly in this case. So, no `authEndpoint` needs to be provided to the `configure` call.
 
 You will need to provide the UI either a cookie or a token. If a cookie is used, you will need to ensure that CSRF protections are in place. You can ensure that the CSRF (or some other) token is included on all requests from the NextCapital Client by using the `Authentication.setHeader` API.
 
@@ -113,7 +111,7 @@ The client is then always authenticated and does not need to handle auth itself.
 - We ask that you set timeouts of around 3 minutes. Some requests (eg: RK syncs, implementations) can take up to a minute in some edge cases.
 - Proxy through the same domain the app is served from to avoid the need for CORS
 - Make sure you always proxy to the same environment as the configured `ENVIRONMENT_CLASS`
-- For development and other non-production environments for your application, please only proxy to SIT or UAT
+- For development and other non-production environments for your application, please only proxy to `SIT` or `UAT`
 - For performance reasons, be sure to re-use the same token between requests (as much as possible) for the same user.
 - If a 401 (Not Authorized) occurs in a response, try to get a new token and retry the request (once) before returning the 401 to the browser
 
