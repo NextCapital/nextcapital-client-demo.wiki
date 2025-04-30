@@ -76,10 +76,11 @@ We use Plaid to add synced accounts from outside institutions. Plaid will be dow
 https://cdn.plaid.com/link/v2/stable/link-initialize.js
 
 These will define `pdfjsLib` and `Plaid` global variables. If your application also uses PDFJS or Plaid, please let us know, and we can hopefully come to some resolution. Do note that if you use either of these today the following may occur:
-* If `pdfjsLib` is already present, we'll use it if it is a compatible version (2.x-4.x), and otherwise throw an error
+
+* If `pdfjsLib` is already present, we'll use it if it is a compatible version, and otherwise throw an error
 * If `Plaid` is already present, we will throw an error to prevent configuration mismatches
 
-PDFJS needs to be included as a separate script since it depends on a Web Worker to function with a high degree of performance, and web workers and webpack do not currently get along.
+PDFJS needs to be included as a separate script since it depends on a Web Worker to function with a high degree of performance.
 
 Meanwhile, the remote client will define a `NextCapitalClient` global variable. We do not recommend accessing this directly, instead use `getClient` or `waitForConfiguredClient` from the local client.
 
@@ -90,6 +91,7 @@ Apart from the externalized dependencies from the local client, the remote clien
 To render modals, tooltips, popups, etc... the Embedded UIs use [React Portals](https://reactjs.org/docs/portals.html). The client will add an element to `document.body` when the portal displays, and remove it when it hides. So, do not be surprised if some UI content renders outside of its container.
 
 ## Avoid React 18 Concurrent Mode
+
 The `nextcapital-client` is not compatible with React 18's opt-in concurrent rendering support (eg: `useTransition`). Do not render client content as a subtree of something using transitions, or you may experience "tearing" in the UI.
 
 ## Accessibility Helper
@@ -97,14 +99,17 @@ The `nextcapital-client` is not compatible with React 18's opt-in concurrent ren
 To support great accessibility and keyboard navigation, we attach a `blocks-using-keyboard` class to `document.body` whenever we detect that keyboard navigation is being used. This class is used to properly apply focus styles only when keyboard navigation is used.
 
 ## Browser Storage
+
 The NextCapital Client is designed to not interact with browser storage (local storage, session storage, indexedDB, etc...) at all. So, there should be no fear of impacts from browser storage collisions.
 
 ## Tracking/Analytics (Segment/NewRelic)
+
 NextCapital uses [segment.io](https://segment.io) for analytics. When `trackingEnabled` is `true` on the `environment` config (as we recommend), expect occasional traffic to Segment's servers. We will update this documentation if anything changes.
 
 Visit the [NextCapital Privacy Policy](https://www.nextcapital.com/privacy.html) for more information.
 
 ## Viewport / Mobile Support
+
 Some of our CSS for mobile support depends on the following HTML viewport being set:
 
 ```html
@@ -114,6 +119,7 @@ Some of our CSS for mobile support depends on the following HTML viewport being 
 This viewport is pretty standard and is likely to be already present on your page.
 
 ## Router-less History
+
 Many single-page applications depend on defined URLs (routes) for each page to function. Our UI framework is routerless, meaning that its history system is totally decoupled from the current URL. This means that:
 
 - NextCapital embedded UIs can have history independent of the parent application
@@ -127,6 +133,7 @@ One less thing to worry about!
 Shadow DOM and Web Components are some emerging technologies that have been suggested to eliminate some of these potential issues. However, NextCapital has determined that they are either not quite mature enough yet or do not actually solve issues.
 
 ## Shadow DOM
+
 The [Shadow DOM](https://developer.mozilla.org/en-US/docs/Web/Web_Components/Using_shadow_DOM) would solve any potential CSS issues by separating the CSS for embedded UIs and the parent page entirely. However, there are still some issues:
 
 - The specification is still considered a draft and still has some variation between browsers (especially Safari)
