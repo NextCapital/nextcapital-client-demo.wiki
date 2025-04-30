@@ -1,12 +1,12 @@
-# NextCapital Client
+# Goldman Sachs / NextCapital Client
 
-The NextCapital Client allows partners to embed UIs and interact with NextCapital services from within their own applications.
+The "NextCapital Client" allows partners to embed UIs and interact with Goldman Sachs (previously, NextCapital) services from within their own applications.
 
 ## Setup
 
 See the Quick Start Guide for information on how to get the NextCapital Client up-and-running within your application.
 
-NextCapital also provides an example Demo Application that makes use of the NextCapital Client. This can be a useful example of how to integrate the NextCapital client into your application.
+Goldman Sachs also provides an example Demo Application that makes use of the NextCapital Client. This can be a useful example of how to integrate the NextCapital client into your application.
 
 ## Architecture
 When designing the client, we had several big goals:
@@ -30,7 +30,7 @@ The local client is very small. It contains just:
 - The `configure` call, which downloads/attaches all JS/CSS needed for the remote client
 - Callbacks to check if configuration and auth have occurred yet, as well as methods to get (or wait for) the remote client
 - The `NextCapitalComponent` React component for easily rendering embedded UI while managing the configure/auth lifecycle
-- Some other odds an ends
+- Some other odds and ends
 
 ### Remote Client
 
