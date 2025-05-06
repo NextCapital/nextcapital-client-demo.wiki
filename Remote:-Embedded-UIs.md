@@ -10,9 +10,9 @@ See the "Local Client" documentation for more information on this component.
 
 To provide the best embedded experience, please follow these guidelines.
 
-### Provide Full Width (and Fixed Height)
+### Provide Appropriate Container Size
 
-Most of our embedded UIs will assume:
+Most of our full-scale embedded UIs will assume:
 
 - That they have the full page width available to them
 - That they are rendering within a fixed-height container
@@ -21,6 +21,8 @@ The assumptions are important because:
 
 - mobile/tablet breakpoints are based on page width
 - our UIs assume sticky headers/footers with scrollable content in-between
+
+As for widgets, the container requirements vary. See the specific docs for the specific widget.
 
 We also recommend that your app has this CSS within it:
 
@@ -37,14 +39,12 @@ body {
 
 This CSS is exceptionally common and likely already present in your application. It isn't totally required, NextCapital must just be given a box with the full remaining height of the page.
 
-NOTE: Some embeds, especially those that are not full applications, may not require the full width or a fixed height. See the documentation for the individual embed for more.
-
-### Ensure All Parent Container Have a Defined Height
+### Ensure All Parent Container Have a Defined Height When Embedding Full-Scale UI
 For our CSS to work properly, all elements between the container you are rendering the NextCapital Client into and `<html/>` should have a defined non-`auto` height (eg: `height: 100%` or `height: 500px`). If footers are not sticking to the bottom of the container, this is the likely culprit.
 
 ### Avoid Double Scroll
 
-As noted above, our embedded UIs expect a fixed-height container that can contain scrollable content. This means that if the parent container can also scroll, there will be a "double scrollbar". This provides a poor user experience.
+As noted above, our full-scale embedded UIs expect a fixed-height container that can contain scrollable content. This means that if the parent container can also scroll, there will be a "double scrollbar". This provides a poor user experience.
 
 We recommend rendering only a narrow header (and perhaps a footer), and letting the embed have the entire rest of the page. Keep in mind: our embedded application can have a footer customized within it.
 
@@ -75,7 +75,7 @@ All embed classes are descended from a shared `BaseEmbed` base class. While this
 - Singular embeds tend to render as full-fledged applications, while non-singular ones tend to render as just a section (which also tend to have fewer restrictions on where to render them).
 - To encourage use of `NextCapitalComponent`, we'll leave the full interface of `BaseEmbed` undocumented.
 
-# EmbeddedPlanning
+# EmbeddedPlanning (Full-Scale)
 
 The `EmbeddingPlanning` embed displays a full end-to-end experience for workplace users, covering:
 
@@ -142,4 +142,86 @@ const EmbeddedPlanningExample = () => (
 );
 
 export default EmbeddedPlanningExample;
+```
+
+# CurrentReadiness (Widget)
+
+The `CurrentReadiness` widget displays the readiness metaphor for the current state of the retirement goal.
+
+## Singular?
+Yes. Only one instance of this can/should exist at once, and this embed will maintain state between mounts.
+
+## Options
+
+n/a
+
+## Render Options
+This embed currently does not respond to any render options.
+
+## Additional Methods
+This embed currently does not provide any additional methods.
+
+## Example
+
+```javascript
+import React from 'react';
+
+import { NextCapitalComponent } from '@nextcapital/client';
+
+import Page from '../components/Page';
+
+const CurrentReadinessExample = () => (
+  <Page>
+    <NextCapitalComponent
+      getEmbed={
+        (client) => new client.CurrentReadiness()
+      }
+      loadingContent={ 'loading...' }
+    />
+  </Page>
+);
+
+export default CurrentReadinessExample;
+```
+
+# RetirementReportCard (Widget)
+
+The `RetirementReportCard` widget displays the retirement report card for the current state of the retirement goal.
+
+## Singular?
+Yes. Only one instance of this can/should exist at once, and this embed will maintain state between mounts.
+
+## Options
+
+- `onButtonClick` (function): Called when the button in the widget is clicked. Typically, this should trigger an SSO to the full planning experience.
+
+## Render Options
+This embed currently does not respond to any render options.
+
+## Additional Methods
+This embed currently does not provide any additional methods.
+
+## Example
+
+```javascript
+import React from 'react';
+
+import { NextCapitalComponent } from '@nextcapital/client';
+
+import Page from '../components/Page';
+
+const RetirementReportCardExample = () => (
+  <Page>
+    <NextCapitalComponent
+      getEmbed={
+        (client) => new client.RetirementReportCard({
+           onButtonClick: () => window.alert('clicked!')
+        })
+      }
+      loadingContent={ 'loading...' }
+    />
+  </Page>
+);
+
+export default RetirementReportCardExample;
 ```
