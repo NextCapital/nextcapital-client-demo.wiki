@@ -153,7 +153,7 @@ Yes. Only one instance of this can/should exist at once, and this embed will mai
 
 ## Options
 
-n/a
+- `onNavigateToFullExperience` (function): Called when the button in the widget is clicked. Typically, this should trigger an SSO to the full planning experience.
 
 ## Render Options
 This embed currently does not respond to any render options.
@@ -174,7 +174,9 @@ const CurrentReadinessExample = () => (
   <Page>
     <NextCapitalComponent
       getEmbed={
-        (client) => new client.CurrentReadiness()
+        (client) => new client.CurrentReadiness({
+          onNavigateToFullExperience: () => window.alert('personalize button clicked!')
+        })
       }
       loadingContent={ 'loading...' }
     />
