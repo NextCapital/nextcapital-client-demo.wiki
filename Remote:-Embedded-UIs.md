@@ -196,6 +196,7 @@ Yes. Only one instance of this can/should exist at once, and this embed will mai
 ## Options
 
 - `onButtonClick` (function): Called when the button in the widget is clicked. Typically, this should trigger an SSO to the full planning experience.
+  - The first argument here will be the expected target state string to use with SSO so that the app will deep link to the Retirement Report Card
 
 ## Render Options
 This embed currently does not respond to any render options.
@@ -217,7 +218,7 @@ const RetirementReportCardExample = () => (
     <NextCapitalComponent
       getEmbed={
         (client) => new client.RetirementReportCard({
-           onButtonClick: () => window.alert('clicked!')
+           onButtonClick: (targetState) => window.alert(`SSO to target state ${targetState}`)
         })
       }
       loadingContent={ 'loading...' }
