@@ -191,12 +191,16 @@ export default CurrentReadinessExample;
 The `RetirementReportCard` widget displays the retirement report card for the current state of the retirement goal.
 
 ## Singular?
-Yes. Only one instance of this can/should exist at once, and this embed will maintain state between mounts.
+No. Multiple instances of this component can render at once.
 
 ## Options
 
 - `onButtonClick` (function): Called when the button in the widget is clicked. Typically, this should trigger an SSO to the full planning experience.
   - The first argument here will be the expected target state string to use with SSO so that the app will deep link to the Retirement Report Card
+- `context` (string) (optional): When provided, only a subset of the retirement report card will render instead of the full card. Potential values are:
+  - `funding` (available as `RetirementReportCard.CONTEXTS.FUNDING`)
+  - `savings` (available as `RetirementReportCard.CONTEXTS.SAVINGS`)
+  - `assetAllocation` (available as `RetirementReportCard.CONTEXTS.ASSET_ALLOCATION`)
 
 ## Render Options
 This embed currently does not respond to any render options.
@@ -218,7 +222,8 @@ const RetirementReportCardExample = () => (
     <NextCapitalComponent
       getEmbed={
         (client) => new client.RetirementReportCard({
-           onButtonClick: (targetState) => window.alert(`SSO to target state ${targetState}`)
+           onButtonClick: (targetState) => window.alert(`SSO to target state ${targetState}`),
+           context: client.RetirementReportCard.CONTEXTS.SAVINGS
         })
       }
       loadingContent={ 'loading...' }
