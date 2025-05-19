@@ -144,6 +144,56 @@ const EmbeddedPlanningExample = () => (
 export default EmbeddedPlanningExample;
 ```
 
+# ExpressWorkplaceEnrollment (Large Scale Widget)
+
+The `ExpressWorkplaceEnrollment` widget show a simplified enrollment screen for workplace retirement enrollment. This renders as a full width widget with dynamic height.
+
+## Singular?
+Yes. Only one instance of this can/should exist at once, and this embed will maintain state between mounts.
+
+## Options
+
+- `onEnrolled` (function) - _required_: Callback called when the user completes enrollment.
+- `onEnrollmentStart` (function) - _optional_: Callback called when the user starts the enrollment process. The primary purpose of this callback if for the parent application to disable navigation while the enrollment processes.
+- `onError` (function) - _required_: Callback called when the embed experiences a fatal error (either from React failing to render or the API). While the embed will also display an error message, the parent application can use this to display their own.
+- `onNavigateToFullExperience` (function): Called when the button in the widget is clicked. Typically, this should trigger an SSO to the full planning experience.
+
+Any optional callbacks that are not provided will simply be no-ops. The return value of all callbacks is ignored.
+
+## Render Options
+This embed currently does not respond to any render options.
+
+## Additional Methods
+This embed currently does not provide any additional methods.
+
+## Example
+
+```javascript
+import React from 'react';
+
+import { NextCapitalComponent } from '@nextcapital/client';
+
+import Page from '../components/Page';
+
+const ExpressWorkplaceEnrollmentExample = () => (
+  <Page>
+    <NextCapitalComponent
+      getEmbed={
+        (client) => new client.ExpressWorkplaceEnrollment({
+          onNavigateToFullExperience: () => window.alert('should perform SSO to full experience'),
+          onEnrolled: () => console.log('ExpressWorkplaceEnrollment Demo: enrollment fully completed!'),
+          onEnrollmentStart: () => console.log('ExpressWorkplaceEnrollment Demo: enrollment started!'),
+          onError: () => console.log('ExpressWorkplaceEnrollment Demo: error occurred!')
+        })
+      }
+      loadingContent="loading..."
+    />
+  </Page>
+);
+
+export default ExpressWorkplaceEnrollmentExample;
+```
+
 # CurrentReadiness (Widget)
 
 The `CurrentReadiness` widget displays the readiness metaphor for the current state of the retirement goal.
