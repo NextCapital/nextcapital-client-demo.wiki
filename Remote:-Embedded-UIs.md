@@ -155,7 +155,7 @@ Yes. Only one instance of this can/should exist at once, and this embed will mai
 
 - `onEnrolled` (function) - _required_: Callback called when the user completes enrollment.
 - `onEnrollmentStart` (function) - _optional_: Callback called when the user starts the enrollment process. The primary purpose of this callback if for the parent application to disable navigation while the enrollment processes.
-- `onError` (function) - _required_: Callback called when the embed experiences a fatal error (either from React failing to render or the API). While the embed will also display an error message, the parent application can use this to display their own.
+- `onError` (function) - _optional_: Callback called when the embed experiences a fatal error (either from React failing to render or the API). While the embed will also display an error message, the parent application can use this to display their own.
 - `onNavigateToFullExperience` (function): Called when the button in the widget is clicked. Typically, this should trigger an SSO to the full planning experience.
 
 Any optional callbacks that are not provided will simply be no-ops. The return value of all callbacks is ignored.
@@ -204,6 +204,7 @@ Yes. Only one instance of this can/should exist at once, and this embed will mai
 ## Options
 
 - `onNavigateToFullExperience` (function): Called when the button in the widget is clicked. Typically, this should trigger an SSO to the full planning experience.
+- `onError` (function) (optional): Will be called when an error occurs. The widget will render its own error, but this can be useful for logging or alternative behavior.
 
 ## Render Options
 This embed currently does not respond to any render options.
@@ -225,7 +226,8 @@ const CurrentReadinessExample = () => (
     <NextCapitalComponent
       getEmbed={
         (client) => new client.CurrentReadiness({
-          onNavigateToFullExperience: () => window.alert('personalize button clicked!')
+          onNavigateToFullExperience: () => window.alert('personalize button clicked!'),
+          onError: () => console.error('an error has occurred')
         })
       }
       loadingContent={ 'loading...' }
@@ -234,6 +236,54 @@ const CurrentReadinessExample = () => (
 );
 
 export default CurrentReadinessExample;
+```
+
+# CurrentReadinessInteractive (Widget)
+
+The `CurrentReadinessInteractive` widget displays a larger-scale version the readiness metaphor for the current state of the retirement goal, alongside options to sandbox potential changes.
+
+## Singular?
+Yes. Only one instance of this can/should exist at once, and this embed will maintain state between mounts.
+
+## Options
+
+- `onNavigateToFullExperience` (function): Called when the main button in the widget is clicked. Typically, this should trigger an SSO to the full planning experience.
+- `onNavigateToContributions` (function): Called when the `Change Contributions` button in the widget is clicked. Should be used to navigate to a contributions change page.
+- `onNavigateToSaveMoreNow` (function): Called when the `Save More Now` button in the widget is clicked. Should be used to navigate to an appropriate page.
+- `onError` (function) (optional): Will be called when an error occurs. The widget will render its own error, but this can be useful for logging or alternative behavior.
+
+## Render Options
+This embed currently does not respond to any render options.
+
+## Additional Methods
+This embed currently does not provide any additional methods.
+
+## Example
+
+```javascript
+import React from 'react';
+
+import { NextCapitalComponent } from '@nextcapital/client';
+
+import Page from '../components/Page';
+
+const CurrentReadinessInteractiveExample = () => (
+  <Page>
+    <NextCapitalComponent
+      getEmbed={
+        (client) => new client.CurrentReadinessInteractive({
+          onNavigateToFullExperience: () => window.alert('personalize button clicked!'),
+          onNavigateToContributions: () => window.alert('contributions button clicked!'),
+          onNavigateToSaveMoreNow () => window.alert('save more now button clicked!'),
+          onError: () => console.error('an error has occurred')
+        })
+      }
+      loadingContent={ 'loading...' }
+    />
+  </Page>
+);
+
+export default CurrentReadinessInteractiveExample;
 ```
 
 # RetirementReportCard (Widget)
@@ -251,6 +301,7 @@ No. Multiple instances of this component can render at once.
   - `funding` (available as `RetirementReportCard.CONTEXTS.FUNDING`)
   - `savings` (available as `RetirementReportCard.CONTEXTS.SAVINGS`)
   - `assetAllocation` (available as `RetirementReportCard.CONTEXTS.ASSET_ALLOCATION`)
+- `onError` (function) (optional): Will be called when an error occurs. The widget will render its own error, but this can be useful for logging or alternative behavior.
 
 ## Render Options
 This embed currently does not respond to any render options.
@@ -273,6 +324,7 @@ const RetirementReportCardExample = () => (
       getEmbed={
         (client) => new client.RetirementReportCard({
            onButtonClick: (targetState) => window.alert(`SSO to target state ${targetState}`),
+           onError: () => console.error('an error has occurred'),
            context: client.RetirementReportCard.CONTEXTS.SAVINGS
         })
       }
