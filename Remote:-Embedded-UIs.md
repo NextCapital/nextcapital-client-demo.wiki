@@ -153,6 +153,7 @@ Yes. Only one instance of this can/should exist at once, and this embed will mai
 
 ## Options
 
+- `clientIdentifer` (string|null): When provided, only accounts for this client will be newly enrolled. Other unenrolled accounts will simply be considered in advice.
 - `onEnrolled` (function) - _required_: Callback called when the user completes enrollment.
 - `onEnrollmentStart` (function) - _optional_: Callback called when the user starts the enrollment process. The primary purpose of this callback if for the parent application to disable navigation while the enrollment processes.
 - `onError` (function) - _optional_: Callback called when the embed experiences a fatal error (either from React failing to render or the API). While the embed will also display an error message, the parent application can use this to display their own.
@@ -180,6 +181,7 @@ const ExpressWorkplaceEnrollmentExample = () => (
     <NextCapitalComponent
       getEmbed={
         (client) => new client.ExpressWorkplaceEnrollment({
+          clientIdentifier: 'some-client-id',
           onNavigateToFullExperience: () => window.alert('should perform SSO to full experience'),
           onEnrolled: () => console.log('ExpressWorkplaceEnrollment Demo: enrollment fully completed!'),
           onEnrollmentStart: () => console.log('ExpressWorkplaceEnrollment Demo: enrollment started!'),
@@ -204,6 +206,8 @@ Yes. Only one instance of this can/should exist at once, and this embed will mai
 ## Options
 
 - `onNavigateToFullExperience` (function): Called when the button in the widget is clicked. Typically, this should trigger an SSO to the full planning experience.
+- `onNavigateToInteractive` (function): Should be used to navigate to the page where the interactive version of the widget lives
+- `onNavigateToSaveMoreNow` (function): Called when the `Save More Now` button in the widget is clicked. Should be used to navigate to an appropriate page.
 - `onError` (function) (optional): Will be called when an error occurs. The widget will render its own error, but this can be useful for logging or alternative behavior.
 
 ## Render Options
@@ -226,6 +230,8 @@ const CurrentReadinessExample = () => (
     <NextCapitalComponent
       getEmbed={
         (client) => new client.CurrentReadiness({
+          onNavigateToFullExperience: () => window.alert('personalize button clicked!'),
+          onNavigateToInteractive: () => window.alert('do better button clicked!'),
           onNavigateToFullExperience: () => window.alert('personalize button clicked!'),
           onError: () => console.error('an error has occurred')
         })
