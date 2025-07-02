@@ -224,7 +224,7 @@ Yes. Only one instance of this can/should exist at once.
     - `taxDeferredCatchup`
     - `afterTaxDeferred` (post-tax)
 - `onComplete` (function) - _required_: Callback called when the `complete` button is clicked, with allocations in the following format:
-  - <array>:
+  - array of objects:
      - name (string) - human-readable name of the security
      - percent (number) - weight of the security (between 0 and 1)
      - securityId (string) - ID of the security in the RK system
