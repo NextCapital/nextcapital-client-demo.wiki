@@ -149,7 +149,7 @@ export default EmbeddedPlanningExample;
 The `ExpressWorkplaceEnrollment` widget show a simplified enrollment screen for workplace retirement enrollment. This renders as a full width widget with dynamic height.
 
 ## Singular?
-Yes. Only one instance of this can/should exist at once, and this embed will maintain state between mounts.
+Yes. Only one instance of this can/should exist at once.
 
 ## Options
 
@@ -194,6 +194,99 @@ const ExpressWorkplaceEnrollmentExample = () => (
 );
 
 export default ExpressWorkplaceEnrollmentExample;
+```
+
+# CustomWorkplaceEnrollment (Large Scale Widget)
+
+This widget is similar to `ExpressWorkplaceEnrollment` with a few changes designed for use with the Alight custom enrollment flow.
+
+Here, things are scoped to a single account, via the combo of `clientIdentifer` and `planIdentifier`. Staged contributions can be provided for this account, which will be applied to the forecast/advice. Rather than triggering the implementation directly via the UI, it instead calls its callback with the allocations for the in-scope account. Instead, the consumer of the widget needs to manually calls `enroll` later to trigger the enrollment.
+
+## Singular?
+Yes. Only one instance of this can/should exist at once.
+
+## Options
+
+- `planIdentifier` (string|null): Identifies the account at the client that staged contributions should apply to and `onComplete` allocations be pulled from
+- `clientIdentifer` (string|null): When provided, only accounts for this client will be newly enrolled. Other unenrolled accounts will simply be considered in advice.
+- `productKind` (CustomWorkplaceEnrollment.PRODUCT_KINDS): the kind of product (MA vs. PITA) to enroll, using one of these values:
+  - `CustomWorkplaceEnrollment.PRODUCT_KINDS.MANAGED_ACCCOUNTS`
+  - `CustomWorkplaceEnrollment.PRODUCT_KINDS.POINT_IN_TIME_ADVICE`
+- `stagedContributions` (object) - _optional_ - Contributions to stage on the in-scope account.
+  - Should have this format, as an object mapping tax treatments to values:
+    - <tax_treatment> (object):
+       - basis (string): one of `amount` or `percent`
+       - value (number): dollar amount or percent between 0 and 1
+  - Where the `tax_treatment` is one of:
+    - `taxFree` (roth)
+    - `taxFreeCatchup`
+    - `taxDeferred` (pre-tax)
+    - `taxDeferredCatchup`
+    - `afterTaxDeferred` (post-tax)
+- `onComplete` (function) - _required_: Callback called when the `complete` button is clicked, with allocations in the following format:
+  - <array>:
+     - name (string) - human-readable name of the security
+     - percent (number) - weight of the security (between 0 and 1)
+     - securityId (string) - ID of the security in the RK system
+- `onExternalBack` (function) - _required_ - Function hooked up to the `back` button
+- `onExternalCancel` (function) - _required_ - Function hooked up to the `cancel` button
+- `onError` (function) - _optional_: Callback called when the embed experiences a fatal error (either from React failing to render or the API). While the embed will also display an error message, the parent application can use this to display their own.
+
+Any optional callbacks that are not provided will simply be no-ops. The return value of all callbacks is ignored.
+
+## Render Options
+This embed currently does not respond to any render options.
+
+## Additional Methods
+This embed provides the following methods:
+
+### enroll(businessProcessId: string) : Promise
+Given the business process ID associated with the custom enrollment, starts the implementation on our end and returns a promise once the implementation has started successfully. This promise may reject for a wide variety of reasons, so both resolves and rejects should be handled appropriately. The resolved value will always be `undefined`: so treat resolving merely as an indication that things were successful.
+
+## Example
+
+```javascript
+const CustomWorkplaceEnrollmentWidget = () => (
+  <NextCapitalComponent
+    getEmbed={
+      (client) => client.CustomWorkplaceEnrollment({
+        clientIdentifier: 'someClientId',
+        planIdentifier: 'somePlanId',
+        productKind: client.CustomWorkplaceEnrollment.PRODUCT_KINDS.MANAGED_ACCOUNTS,
+        stagedContributions: {
+          taxDeferred: {
+            basis: 'percent',
+            value: 0.02
+          },
+          afterTaxDeferred: {
+            basis: 'percent',
+            value: 0.01
+          },
+          taxFree: {
+            basis: 'amount',
+            value: 1000
+          },
+          taxDeferredCatchup: {
+            basis: 'amount',
+            value: 500
+          },
+          taxFreeCatchup: {
+            basis: 'percent',
+            value: 0.01
+          }
+        },
+        onComplete: (allocations) => {
+          console.log('allocations', allocations);
+          window.alert('CustomWorkplaceEnrollment: complete button clicked, check console for allocations');
+        },
+        onExternalBack: () => window.alert('CustomWorkplaceEnrollment: back button clicked'),
+        onExternalCancel: () => window.alert('CustomWorkplaceEnrollment: cancel button clicked'),
+        onError: () => console.error('CustomWorkplaceEnrollment Demo: error occurred!')
+      }
+    }
+    loadingContent="loading..."
+  />
+);
 ```
 
 # CurrentReadiness (Widget)
