@@ -240,8 +240,8 @@ This embed currently does not respond to any render options.
 ## Additional Methods
 This embed provides the following methods:
 
-### enroll(businessProcessId: string) : Promise
-Given the business process ID associated with the custom enrollment, starts the implementation on our end and returns a promise once the implementation has started successfully. This promise may reject for a wide variety of reasons, so both resolves and rejects should be handled appropriately. The resolved value will always be `undefined`: so treat resolving merely as an indication that things were successful.
+### enroll(businessProcessId: string, referenceId: string) : Promise
+Given the business process ID associated with the custom enrollment, and the reference ID associated with the business process ID, starts the implementation on our end and returns a promise once the implementation has started successfully. This promise may reject for a wide variety of reasons, so both resolves and rejects should be handled appropriately. The resolved value will always be `undefined`: so treat resolving merely as an indication that things were successful.
 
 ## Example
 
