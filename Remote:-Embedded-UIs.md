@@ -349,6 +349,8 @@ Yes. Only one instance of this can/should exist at once, and this embed will mai
 - `onNavigateToFullExperience` (function): Called when the main button in the widget is clicked. Typically, this should trigger an SSO to the full planning experience.
 - `onNavigateToContributions` (function): Called when the `Change Contributions` button in the widget is clicked. Should be used to navigate to a contributions change page.
 - `onNavigateToSaveMoreNow` (function): Called when the `Save More Now` button in the widget is clicked. Should be used to navigate to an appropriate page.
+- `planIdentifier` (string|null): Identifies the account at the client that will power the contributions box (if eligible for contributions). When not provided, the first eligible RK account will be used.
+- `clientIdentifer` (string|null): Identifies the client that the account that will power the contributions box is at (if eligible for contributions). When not provided, the first eligible RK account will be used.
 - `onError` (function) (optional): Will be called when an error occurs. The widget will render its own error, but this can be useful for logging or alternative behavior.
 
 ## Render Options
@@ -374,6 +376,8 @@ const CurrentReadinessInteractiveExample = () => (
           onNavigateToFullExperience: () => window.alert('personalize button clicked!'),
           onNavigateToContributions: () => window.alert('contributions button clicked!'),
           onNavigateToSaveMoreNow () => window.alert('save more now button clicked!'),
+          planIdentifier: 'somePlanId',
+          clientIdentifier: 'someClientId',
           onError: () => console.error('an error has occurred')
         })
       }
