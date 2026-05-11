@@ -217,12 +217,15 @@ Yes. Only one instance of this can/should exist at once.
     - <tax_treatment> (object):
        - basis (string): one of `amount` or `percent`
        - value (number): dollar amount or percent between 0 and 1
+       - escalationRate (number): percent between 0 and 1
+       - targetRate (number): percent between 0 and 1
   - Where the `tax_treatment` is one of:
     - `taxFree` (roth)
     - `taxFreeCatchup`
     - `taxDeferred` (pre-tax)
     - `taxDeferredCatchup`
     - `afterTaxDeferred` (post-tax)
+  - `escalationRate` and `targetRate` can only be provided for non-catchup tax treatments. These are optional fields, but they must be supplied together to apply auto escalation on the tax treatment.
 - `onComplete` (function) - _required_: Callback called when the `complete` button is clicked, with allocations in the following format:
   - array of objects:
      - name (string) - human-readable name of the security
@@ -256,7 +259,9 @@ const CustomWorkplaceEnrollmentWidget = () => (
         stagedContributions: {
           taxDeferred: {
             basis: 'percent',
-            value: 0.02
+            value: 0.02,
+            escalationRate: 0.01,
+            targetRate: 0.10
           },
           afterTaxDeferred: {
             basis: 'percent',
