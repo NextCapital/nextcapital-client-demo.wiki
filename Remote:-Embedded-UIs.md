@@ -217,8 +217,8 @@ Yes. Only one instance of this can/should exist at once.
     - <tax_treatment> (object):
        - basis (string): one of `amount` or `percent`
        - value (number): dollar amount or percent between 0 and 1
-       - escalationRate (number): percent between 0 and 1
-       - targetRate (number): percent between 0 and 1
+       - escalationRate (number): percent between 0 and 1 to indicate the rate increase per year for auto escalation
+       - targetRate (number): percent between 0 and 1 to indicate the maximum rate that auto escalation will increase to
   - Where the `tax_treatment` is one of:
     - `taxFree` (roth)
     - `taxFreeCatchup`
