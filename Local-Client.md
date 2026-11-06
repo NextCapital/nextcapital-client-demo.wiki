@@ -56,6 +56,7 @@ NOTE: When the `PROXY` access type is used, the `configure` call will perform th
         - Useful for attaching a header to the client (such as a CSRF token, via `Authentication.setHeader`) before the client makes any requests
         - The function is called with `NextCapitalClient` passed in as the only argument.
         - If the callback returns a promise, we will `await` it
+      - `lang` (string) - _optional_: The language to use for the client. Only `en` (English) and `es` (Spanish) are supported, with non-English languages only supported if the solution does (the client will error out otherwise). If not provided, defaults to English.
 
 #### Return Value
 A promise that will resolve with the remote client or reject with any error.
@@ -81,7 +82,8 @@ export async function example() {
       endpoint: '/nc-api',
       authEndpoint: '/nc-auth'
     },
-    solutionId: 'nextcapital'
+    solutionId: 'nextcapital',
+    lang: 'en'
   });
 
   // client has now configured
