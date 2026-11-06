@@ -10,6 +10,16 @@
 - tres
 -->
 
+# 2.7.0
+
+- UAT Date: 11/4/2026 (local client available on `npm` now)
+- Prod Date: 11/16/2026
+
+## Changes and Migration Guide
+- Adds support for an optional `lang` option on the `configure` call that controls the language used for the UI
+- If not provided, English will be used as things are today
+- Can only be provided (eg: `lang: 'es'`) for solutions with multi-language support. Unsupported languages will error.
+
 # 2.6.0
 
 - UAT Date: 8/21/2024 (local client available on `npm` now)
