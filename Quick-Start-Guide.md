@@ -44,6 +44,7 @@ import {
 export async function startNextCapitalClient() {
   const client = await configure({
     solutionId: 'example-partner', // dash-separated
+    lang: 'en',
     environment: {
       environmentClass: ENVIRONMENT_CLASS.UAT,
       accessType: ENVIRONMENT_ACCESS_TYPE.PROXY,
